@@ -56,20 +56,6 @@ APP_PORT   = '3000'
 5. Save and click **Build Now**.
 6. Open the **Console Output** to follow the stages.
 
-## Running the app manually
-
-```bash
-# Build the image
-docker build -t simple-node-docker:local .
-
-# Run it
-docker run -d --name simple-node-docker -p 3000:3000 simple-node-docker:local
-
-# Verify
-curl http://localhost:3000
-# -> Hello from Node.js in Docker!
-```
-
 ## Running the tests locally
 
 ```bash
