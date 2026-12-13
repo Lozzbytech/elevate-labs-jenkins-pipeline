@@ -1,0 +1,10 @@
+{
+  "name": "simple-node-docker",
+  "version": "1.0.0",
+  "description": "Simplest Node.js app with Docker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
