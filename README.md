@@ -83,16 +83,3 @@ stage('Push') {
     }
 }
 ```
-
-Add the credentials under **Manage Jenkins → Credentials** with ID `dockerhub`,
-then let your orchestrator (Kubernetes, Swarm, Compose, etc.) pull the image.
-
-## Troubleshooting
-
-| Symptom | Fix |
-| --- | --- |
-| `permission denied` on the Docker socket | Add the Jenkins user to the `docker` group and restart Jenkins |
-| `docker: command not found` | Install Docker on the agent or label that agent for `docker` |
-| Test stage fails | Run `npm test` locally to see the failing assertion |
-| Port `3000` already in use | Change `APP_PORT` in the `Jenkinsfile` |
-| Deploy ran but `curl` fails | Check container logs: `docker logs simple-node-docker` |
