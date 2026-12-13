@@ -63,23 +63,7 @@ npm ci
 npm test
 ```
 
-## Deploying to a registry (optional)
+screenshots
+<img width="1037" height="705" alt="Screenshot 2026-12-13 212405" src="https://github.com/user-attachments/assets/e0a8b460-5b9d-4d12-aba3-353dcfb4c074" />
+<img width="1630" height="368" alt="Screenshot 2026-12-13 210134" src="https://github.com/user-attachments/assets/54e4a3fc-4af3-4ffd-9ef2-63bd3a24afa7" />
 
-The current Deploy stage runs the container on the Docker host reachable by the
-Jenkins agent. To push to a registry instead, replace the Deploy stage:
-
-```groovy
-stage('Push') {
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'dockerhub',
-            usernameVariable: 'DOCKER_USER',
-            passwordVariable: 'DOCKER_PASS'
-        )]) {
-            sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
-            sh 'docker push $IMAGE_NAME:$IMAGE_TAG'
-            sh 'docker push $IMAGE_NAME:latest'
-        }
-    }
-}
-```
