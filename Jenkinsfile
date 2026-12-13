@@ -22,26 +22,14 @@ pipeline {
         }
 
         stage('Build') {
-            agent {
-                docker {
-                    image 'node:20-alpine'
-                    reuseNode true
-                }
-            }
             steps {
-                sh 'npm ci'
+                sh 'docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v "$WORKSPACE":/app -w /app node:20-alpine npm ci'
             }
         }
 
         stage('Test') {
-            agent {
-                docker {
-                    image 'node:20-alpine'
-                    reuseNode true
-                }
-            }
             steps {
-                sh 'npm test'
+                sh 'docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v "$WORKSPACE":/app -w /app node:20-alpine npm test'
             }
         }
 
@@ -68,7 +56,7 @@ pipeline {
             sh 'docker logs $APP_NAME || true'
         }
         always {
-            cleanWs()
+            deleteDir()
         }
     }
 }
